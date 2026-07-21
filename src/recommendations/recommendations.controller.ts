@@ -47,4 +47,19 @@ export class RecommendationsController {
   ) {
     return this.recommendationsService.create(user.id, dto);
   }
+
+  /**
+   * POST /recommendations/ai-generate
+   * Body: { userId: string }
+   * Solo asesores. Genera una recomendación con IA y la devuelve (sin guardarla).
+   * El asesor puede editarla y guardarla después con POST /recommendations.
+   */
+  @Post('ai-generate')
+  @Roles(Role.ADVISOR)
+  aiGenerate(
+    @CurrentUser() user: { id: string },
+    @Body('userId') userId: string,
+  ) {
+    return this.recommendationsService.generateAiRecommendation(user.id, userId);
+  }
 }
