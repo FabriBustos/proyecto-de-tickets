@@ -60,6 +60,7 @@ model User {
   assignedToAdvisor    AdvisorAssignment[] @relation("ClientAssignments")
 
   consultations        Consultation[]    @relation("UserConsultations")
+  budgets              Budget[]
 
   @@map("users")
 }
@@ -129,3 +130,21 @@ model Consultation {
   @@index([userId])
   @@map("consultations")
 }
+
+/// Presupuesto mensual por categoría definido por el usuario.
+model Budget {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  category  Category
+  amount    Int      // límite en centavos ARS
+  month     String   // YYYY-MM (ej: "2026-05")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category, month])
+  @@index([userId])
+  @@map("budgets")
+}
+
