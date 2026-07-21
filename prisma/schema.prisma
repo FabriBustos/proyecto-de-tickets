@@ -61,6 +61,7 @@ model User {
 
   consultations        Consultation[]    @relation("UserConsultations")
   budgets              Budget[]
+  savingGoals          SavingGoal[]
 
   @@map("users")
 }
@@ -148,3 +149,20 @@ model Budget {
   @@map("budgets")
 }
 
+/// Meta de ahorro definida por el usuario.
+model SavingGoal {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  title        String
+  targetAmount Int      @map("target_amount")
+  savedAmount  Int      @default(0) @map("saved_amount")
+  deadline     String
+  completed    Boolean  @default(false)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("saving_goals")
+}

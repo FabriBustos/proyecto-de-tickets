@@ -12,6 +12,7 @@ import { RecommendationsModule } from './recommendations/recommendations.module'
 import { AdvisorsModule } from './advisors/advisors.module';
 import { ConsultationsModule } from './consultations/consultations.module';
 import { BudgetsModule } from './budgets/budgets.module';
+import { GoalsModule } from './goals/goals.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { BudgetsModule } from './budgets/budgets.module';
     AdvisorsModule,
     ConsultationsModule,
     BudgetsModule,
+    GoalsModule,
   ],
 })
 export class AppModule {}
