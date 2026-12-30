@@ -70,7 +70,7 @@ App.mock = (function () {
   function buildExpenses(userId, seed, perMonth, recentBias) {
     const r = seeded(seed);
     const out = [];
-    const now = new Date(2026, 4, 28); // fixed "today" for stable demo (May 28 2026)
+    const now = new Date(); // fixed "today" for stable demo (May 28 2026)
     let idc = 0;
     for (let m = 5; m >= 0; m--) {
       const count = perMonth + between(-2, 3, r);

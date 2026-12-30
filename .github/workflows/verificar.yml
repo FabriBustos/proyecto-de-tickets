@@ -1,0 +1,17 @@
+name: Verificar Mango
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/mango.test.cjs
+      - run: npm ci --ignore-scripts
+        working-directory: backend
+      - run: npm run build
+        working-directory: backend

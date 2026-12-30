@@ -32,8 +32,8 @@ App.views.gastos = async function (container) {
             '<input class="input" id="fx-q" placeholder="Ej. Coto, Netflix…" style="padding-left:2.4rem">' +
             '<span style="position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--text-faint)">' + icon("search") + "</span>" +
           "</div></div>" +
-        '<div class="field"><label>Desde</label><input class="input" type="date" id="fx-from" max="2026-05-28"></div>' +
-        '<div class="field"><label>Hasta</label><input class="input" type="date" id="fx-to" max="2026-05-28"></div>' +
+        '<div class="field"><label>Desde</label><input class="input" type="date" id="fx-from" max="' + App.format.todayISO() + '"></div>' +
+        '<div class="field"><label>Hasta</label><input class="input" type="date" id="fx-to" max="' + App.format.todayISO() + '"></div>' +
         '<div class="field"><label>Monto mín.</label><input class="input" type="number" id="fx-min" min="0" placeholder="0"></div>' +
         '<div class="field"><label>Monto máx.</label><input class="input" type="number" id="fx-max" min="0" placeholder="Sin límite"></div>' +
         '<button class="btn btn-soft" id="fx-clear" title="Limpiar filtros">' + icon("x") + "Limpiar</button>" +
@@ -210,7 +210,7 @@ App.views.gastos = async function (container) {
     const blob    = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url     = URL.createObjectURL(blob);
     const link    = document.createElement('a');
-    const today   = new Date().toISOString().slice(0, 10);
+    const today   = App.format.todayISO();
 
     link.href     = url;
     link.download = 'mango-gastos-' + today + '.csv';

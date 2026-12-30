@@ -1,7 +1,7 @@
 // =============================================================
 // Mango · src/tickets/tickets.service.ts
 // -------------------------------------------------------------
-// Procesa imágenes de tickets usando Gemini 1.5 Flash (Google).
+// Procesa imágenes de tickets usando Gemini (Google).
 // Extrae: merchant, amount, category, date, confidence, description.
 //
 // Contrato de respuesta (NO modificar — el frontend lo espera):
@@ -62,7 +62,7 @@ export class TicketsService {
     const validMime = supportedTypes.includes(mimeType) ? mimeType : 'image/jpeg';
 
     const model = this.genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
       generationConfig: {
         responseMimeType: 'application/json',
       },

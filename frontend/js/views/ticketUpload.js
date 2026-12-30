@@ -159,7 +159,7 @@ App.views.ticket = async function (container) {
   }
 
   function showFormQueued(data, filename) {
-    const conf = Math.round((data.confidence || 0.9) * 100);
+    const conf = Math.round((data.confidence ?? 0) * 100);
     resultPanel.innerHTML =
       '<div class="row-between" style="margin-bottom:var(--sp-4)">' +
         '<div><h3 style="font-size:var(--fs-md)">Ticket ' + (current + 1) + ' de ' + queue.length + '</h3>' +
@@ -171,7 +171,8 @@ App.views.ticket = async function (container) {
         { submitLabel: 'Guardar y continuar (' + (current + 1) + '/' + queue.length + ')' }
       );
 
-    App.toast.success('Ticket ' + (current + 1) + ': ' + data.merchant + ' · ' + App.format.money(data.amount));
+    if (conf === 0) App.toast.error("Revisá el ticket: completá los datos manualmente.");
+    else App.toast.success('Ticket ' + (current + 1) + ': ' + data.merchant + ' · ' + App.format.money(data.amount));
 
     App.expenseForm.bind(resultPanel, async (payload, form) => {
       const btn = form.querySelector('#ef-submit');
@@ -223,7 +224,7 @@ App.views.ticket = async function (container) {
   }
 
   function showForm(data) {
-    const conf = Math.round((data.confidence || 0.9) * 100);
+    const conf = Math.round((data.confidence ?? 0) * 100);
     resultPanel.innerHTML =
       '<div class="row-between" style="margin-bottom:var(--sp-4)">' +
         "<div><h3 style=\"font-size:var(--fs-md)\">Datos detectados</h3>" +
@@ -233,7 +234,8 @@ App.views.ticket = async function (container) {
       App.expenseForm.build({ merchant: data.merchant, amount: data.amount, category: data.category, date: data.date, description: data.description },
         { submitLabel: "Guardar gasto" });
 
-    App.toast.success("Detectamos " + F.money(data.amount) + " en " + data.merchant + ".", "Ticket leído");
+    if (conf === 0) App.toast.error("Revisá el ticket: completá los datos manualmente.");
+    else App.toast.success("Detectamos " + F.money(data.amount) + " en " + data.merchant + ".", "Ticket leído");
 
     App.expenseForm.bind(resultPanel, async (payload, form) => {
       const btn = form.querySelector("#ef-submit");

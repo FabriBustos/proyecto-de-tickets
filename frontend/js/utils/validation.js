@@ -14,7 +14,7 @@ App.validate = (function () {
     min: (len) => (v) => String(v).length >= len || ("Mínimo " + len + " caracteres."),
     money: (v) => (Number(v) > 0) || "Ingresá un monto mayor a 0.",
     date: (v) => (!!v && !isNaN(App.format.parse(v))) || "Elegí una fecha válida.",
-    notFuture: (v) => (App.format.parse(v) <= new Date(2026, 4, 28)) || "La fecha no puede ser futura.",
+    notFuture: (v) => (App.format.parse(v) <= new Date()) || "La fecha no puede ser futura.",
     match: (otherGetter, msg) => (v) => v === otherGetter() || (msg || "Los valores no coinciden."),
   };
 

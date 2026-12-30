@@ -9,13 +9,14 @@
 window.App = window.App || {};
 
 App.analytics = (function () {
-  const TODAY = new Date(2026, 4, 28);
+
 
   function ym(dateStr) { return dateStr.slice(0, 7); } // "2026-05"
   function sum(list) { return list.reduce((a, e) => a + e.amount, 0); }
 
   /* last N month keys ending at current month, oldest first */
   function lastMonths(n) {
+    const TODAY = new Date();
     const out = [];
     for (let i = n - 1; i >= 0; i--) {
       const d = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1);
@@ -103,7 +104,7 @@ App.analytics = (function () {
     if (!expenses.length) return { label: 'Sin datos', description: 'No hay suficientes gastos para clasificar.', badge: 'neutral' };
 
     const a = compute(expenses);
-    const now = new Date(2026, 4, 28);
+    const now = new Date();
     const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 6, 1).toISOString().slice(0, 7);
     const recent = expenses.filter((e) => e.date.slice(0, 7) >= sixMonthsAgo);
     const anomalyRate = recent.length ? a.anomalies.length / recent.length : 0;

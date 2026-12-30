@@ -36,9 +36,11 @@ App.format = (function () {
   function monthLabel(key) { const [y, m] = key.split("-").map(Number); return MONTHS[m - 1] + " " + String(y).slice(2); }
   function monthLong(d) { const dt = parse(d); return MONTHS_LONG[dt.getMonth()] + " " + dt.getFullYear(); }
 
-  /* "hace 3 días" relative-ish label, anchored to demo "today". */
+  function todayISO(now = new Date()) {
+    return [now.getFullYear(), String(now.getMonth()+1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  }
   function relative(d) {
-    const today = new Date(2026, 4, 28);
+    const today = parse(todayISO());
     const dt = parse(d);
     const days = Math.round((today - dt) / 86400000);
     if (days <= 0) return "hoy";
@@ -52,5 +54,5 @@ App.format = (function () {
     return String(name || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
   }
 
-  return { money, plain, date, dateShort, monthLabel, monthLong, relative, initials, parse, MONTHS };
+  return { todayISO, money, plain, date, dateShort, monthLabel, monthLong, relative, initials, parse, MONTHS };
 })();

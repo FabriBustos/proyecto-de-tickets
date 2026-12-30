@@ -150,7 +150,7 @@ Respondé ÚNICAMENTE con un JSON con este formato exacto, sin texto adicional n
 }`;
 
     try {
-      const model = this.genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+      const model = this.genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-2.0-flash' });
       const result = await model.generateContent(prompt);
       const raw = result.response.text().replace(/```json|```/gi, '').trim();
       const parsed = JSON.parse(raw);

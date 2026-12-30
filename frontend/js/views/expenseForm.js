@@ -44,7 +44,7 @@ App.expenseForm = (function () {
             '<div class="input-group"><span class="prefix">$</span>' +
             '<input class="input has-prefix" type="number" inputmode="numeric" min="0" step="1" id="ef-amount" placeholder="0" value="' + esc(values.amount || "") + '"></div>') +
           fieldWrap("date", "Fecha", "",
-            '<input class="input" type="date" id="ef-date" max="2026-05-28" value="' + esc(values.date || "") + '">') +
+            '<input class="input" type="date" id="ef-date" max="' + App.format.todayISO() + '" value="' + esc(values.date || "") + '">') +
           fieldWrap("category", "Categoría", "span2",
             '<select class="select" id="ef-category"><option value="" disabled' + (values.category ? "" : " selected") + ">Elegí una categoría</option>" +
             categoryOptions(values.category) + "</select>") +

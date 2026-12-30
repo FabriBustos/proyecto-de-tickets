@@ -112,7 +112,7 @@ App.api = (function () {
       if (App.mock.users.some((x) => x.email.toLowerCase() === (body.email || "").toLowerCase()))
         throw new ApiError("Ya existe una cuenta con ese email.", 409);
       const u = { id: uid(), name: body.name, email: body.email, password: body.password,
-        role: "user", joined: new Date().toISOString().slice(0, 10), phone: "", city: "" };
+        role: "user", joined: App.format.todayISO(), phone: "", city: "" };
       App.mock.users.push(u);
       return { token: fakeJwt({ sub: u.id, role: u.role, name: u.name, email: u.email, iat: Date.now() }), user: safeUser(u) };
     }
@@ -286,7 +286,7 @@ App.api = (function () {
     const s = samples[Math.floor(Math.random() * samples.length)];
     return { ...s, confidence: 0.9 + Math.random() * 0.09, description: "Importado desde ticket" };
   }
-  function todayISO(offset) { const d = new Date(2026, 4, 28); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); }
+  function todayISO(offset) { const d = new Date(); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); }
 
   /* -------- unified entry point -------- */
   function request(method, path, body) {

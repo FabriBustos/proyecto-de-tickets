@@ -50,7 +50,7 @@ App.views.dashboard = async function (container) {
   container.innerHTML =
     headHtml(user) +
     '<div class="stat-grid">' +
-      stat("Gasto del mes", F.money(a.totalThisMonth), F.MONTHS[new Date(2026,4,28).getMonth()] + " 2026", "coins", "", deltaTxt) +
+      stat("Gasto del mes", F.money(a.totalThisMonth), F.MONTHS[new Date().getMonth()] + " " + new Date().getFullYear(), "coins", "", deltaTxt) +
       stat("Promedio mensual", F.money(a.avgMonthly), "Últimos 6 meses", "trend", "") +
       stat("Promedio semanal", F.money(a.avgWeekly), "Últimos 6 meses", "calendar", "") +
       stat("Total registrado", F.money(a.totalAll), a.count + " gastos en 6 meses", "wallet", "") +

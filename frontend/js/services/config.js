@@ -14,8 +14,10 @@ App.config = {
      fetch() calls to API_BASE_URL. */
   USE_MOCK: false,
 
-  /* Base URL of the real REST API (usado en develop: localhost, en main: Railway) */
-  API_BASE_URL: "http://localhost:3000",
+  /* Base URL of the real REST API (local o Railway según el host) */
+  API_BASE_URL: ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+    ? "http://localhost:3000"
+    : "https://backendgastos-production.up.railway.app",
 
   /* localStorage keys */
   TOKEN_KEY: "mango.token",
