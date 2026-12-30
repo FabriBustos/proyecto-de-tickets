@@ -1,0 +1,16 @@
+# =====================================================
+# Mango API — Railway build config
+# Colocar en la raíz del proyecto (junto a package.json)
+# =====================================================
+
+[phases.install]
+cmds = ["npm install"]
+
+[phases.build]
+cmds = [
+  "npx prisma generate",
+  "npx nest build"
+]
+
+[start]
+cmd = "node dist/main"
